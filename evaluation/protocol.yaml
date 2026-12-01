@@ -1,0 +1,70 @@
+# Training, threshold and evaluation settings shared by training, scoring and evaluation.
+# Values follow the configuration reported in the paper (hyperparameter table and training
+# procedure). Training uses a per-outer-fold inner validation split (20% of the training
+# metabolites) for both early stopping and threshold selection.
+
+seed: 42
+
+splits:
+  outer_folds: 5            # metabolite-based outer CV folds
+  outer_seed: 42            # metabolite-based five-fold CV, seed 42
+  inner_val_fraction: 0.2   # 20% of each training partition -> inner validation
+
+model_kwargs:
+  # Architecture dimensions. Must stay consistent with the defaults of
+  # model.hgprgdel_model.HGPRGDelHypergraphModel so no config override is needed.
+  gene_dim: 320                 # d_g
+  metabolite_dim: 256           # d_m
+  hypergraph_conv_dim: 128
+  hypergraph_num_layers: 2
+  gpr_assoc_dim: 128            # D_rxn
+  hidden_dim: 256               # prediction MLP
+  dropout: 0.0
+  use_chemberta: true
+  freeze_gene_backbone: true
+  freeze_metabolite_backbone: true
+  use_hypergraph: true
+  use_gpr: true
+  gpr_aggregation: soft_boolean
+  gpr_and_branch_mode: combined
+  use_pretrained_encoders: true
+  use_nma: false
+  graph_encoder_type: hypergraph
+
+training:
+  optimizer: adam               # Adam(beta1=0.9, beta2=0.999)
+  learning_rate: 0.001
+  weight_decay: 0.0
+  batch_size: 16
+  max_epochs: 50
+  early_stopping_patience: 5
+  class_balancing: none
+  grad_clip_norm: null
+  # Gene-pair weighting: BCE pairs and the selection macro-F1 are down-weighted for
+  # near-constant (low label-entropy) genes. Set to "none" to disable.
+  gene_pair_weight: entropy
+  entropy_gamma: 1.0
+  entropy_eps: 0.05
+
+threshold:
+  # Decision threshold theta: grid over [0.1, 0.9] with 81 values (step 0.01).
+  grid_min: 0.1
+  grid_max: 0.9
+  grid_points: 81
+
+evaluation:
+  # Genes with label consistency >= this over supervised targets are "pre-determined"
+  # and excluded from reported classification metrics (they stay in training).
+  label_consistency_threshold: 0.9
+
+baselines:
+  # Shared training budget for the four re-trained baselines (DNN, DeepGDel, NMA,
+  # GraphGDel). Architecture sizes follow the released baseline implementations.
+  batch_size: 8
+  learning_rate: 0.001
+  vocab_embedding_dim: 32
+  hidden_dim: 64
+  gcn_hidden_channels: 64
+  max_epochs: 50
+  early_stopping_patience: 5
+  graph_top_k: 10
