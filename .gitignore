@@ -1,0 +1,11 @@
+# Run outputs (checkpoints, scores, metrics, caches)
+runs/
+
+# Unpacked datasets (the .zip archives in Data/ are tracked)
+Data/*/
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
