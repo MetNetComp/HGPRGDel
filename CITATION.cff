@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite HGPRGDel when using this software."
+title: "HGPRGDel: GPR-Aware Learning and Ranking for Growth-Coupled Gene Deletion Design"
+authors:
+  - family-names: Yang
+    given-names: Ziwei
+  - family-names: Tamura
+    given-names: Takeyuki
+version: "1.2.0"
+license: MIT
+repository-code: "https://github.com/MetNetComp/HGPRGDel"

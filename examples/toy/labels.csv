@@ -1,0 +1,13 @@
+gene,target,retained
+g1,m1_c,1
+g2,m1_c,0
+g3,m1_c,1
+g1,m2_c,0
+g2,m2_c,1
+g3,m2_c,1
+g1,m3_c,1
+g2,m3_c,0
+g3,m3_c,1
+g1,m4_c,0
+g2,m4_c,1
+g3,m4_c,1

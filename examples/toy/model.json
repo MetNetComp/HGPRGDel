@@ -1,0 +1,8 @@
+{
+  "reactions": [
+    {"id":"r1", "metabolites":{"m1_c":-1,"m2_c":1}, "gene_reaction_rule":"g1 and g2"},
+    {"id":"r2", "metabolites":{"m2_c":-1,"m3_c":1}, "gene_reaction_rule":"g2 or g3"},
+    {"id":"r3", "metabolites":{"m3_c":-1,"m4_c":1}, "gene_reaction_rule":"g1"},
+    {"id":"r4", "metabolites":{"m4_c":-1,"m5_c":1}, "gene_reaction_rule":""}
+  ]
+}

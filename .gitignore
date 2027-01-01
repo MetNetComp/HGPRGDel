@@ -1,11 +1,10 @@
-# Run outputs (checkpoints, scores, metrics, caches)
-runs/
-
-# Unpacked datasets (the .zip archives in Data/ are tracked)
-Data/*/
-
-# Python / OS
 __pycache__/
-*.pyc
-.DS_Store
+*.py[cod]
+*.egg-info/
 .venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+runs/
+.DS_Store
